@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detektor Hoax - Edukasi SMA</title>
+    <!-- Memanggil CSS Modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&family=Quicksand:wght@500;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FFC0CB; /* Pink Polos sesuai permintaan */
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-modern-lucu { font-family: 'Quicksand', sans-serif; }
+
+        /* Animasi halusnya */
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-bubble {
+            position: relative;
+            animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes pop {
+            from { scale: 0.8; opacity: 0; }
+            to { scale: 1; opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 1. LANDING PAGE -->
+    <main id="landing" class="flex-grow flex items-center justify-center p-6 fade-in">
+        <div class="bg-white max-w-2xl w-full p-10 rounded-[40px] shadow-2xl text-center border-b-8 border-blue-500">
+            <div class="inline-block p-4 bg-pink-100 rounded-full mb-6">
+                <i class="fas fa-shield-halved text-5xl text-blue-600"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 font-modern-lucu">Apakah Ini Hoax?</h1>
+            <p class="text-gray-600 text-lg mb-8">Bantuan 5 Juta masuk grup kelas? Jangan asal klik! Yuk, uji kemampuan cek faktamu di simulasi ini.</p>
+            <button onclick="showSection('simulasi')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-2xl text-xl transition-all hover:scale-105 shadow-lg">
+                Mulai Simulasi <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- 2. SIMULASI CHAT -->
+    <section id="simulasi" class="hidden flex-grow flex items-center justify-center p-4 fade-in">
+        <div class="w-full max-w-md bg-white rounded-[32px] overflow-hidden shadow-2xl border-4 border-white">
+            <!-- WhatsApp Style Header -->
+            <div class="bg-[#075E54] p-4 text-white flex items-center gap-3">
+                <i class="fas fa-chevron-left"></i>
+                <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center text-gray-600">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-sm">Grup Kelas 10 - Pejuang PTN</h2>
+                    <p class="text-[10px] opacity-80">Online</p>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="h-[400px] bg-[#e5ddd5] p-4 overflow-y-auto flex flex-col gap-4">
+                <div class="chat-bubble bg-white p-3 rounded-tr-xl rounded-b-xl shadow-sm self-start max-w-[85%]">
+                    <p class="text-[10px] font-bold text-pink-600 mb-1">Si Paling Update</p>
+                    <p class="text-sm">Guys! Katanya ada bantuan pemerintah Rp5 juta buat pelajar 😱 Buruan daftar di: <br>
+                    <span class="text-blue-600 underline font-semibold">bantuan-cepat123.xyz</span></p>
+                    <p class="text-[9px] text-right text-gray-400 mt-1">08:15</p>
+                </div>
+                
+                <div class="text-center">
+                    <span class="bg-blue-100 text-blue-800 text-[10px] px-3 py-1 rounded-full uppercase font-bold">Apa yang akan kamu lakukan?</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="p-4 bg-gray-50 border-t flex flex-col gap-2">
+                <button onclick="handleChoice('bahaya')" class="w-full py-3 bg-red-100 text-red-700 rounded-xl font-bold hover:bg-red-200 transition">Klik dulu, siapa tahu beruntung</button>
+                <button onclick="handleChoice('aman')" class="w-full py-3 bg-green-600 text-white rounded-xl font-bold hover:bg-green-700 transition">Cek di situs resmi kementerian</button>
+                <button onclick="handleChoice('sebar')" class="w-full py-3 bg-white border-2 border-gray-200 text-gray-600 rounded-xl font-bold hover:bg-gray-100 transition text-sm">Langsung sebar ke grup lain</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. HASIL & EDUKASI -->
+    <section id="hasil" class="hidden flex-grow p-6 fade-in">
+        <div class="max-w-3xl mx-auto space-y-6">
+            <div id="status-card" class="p-8 rounded-[32px] text-center shadow-xl">
+                <!-- Diisi via JS -->
+            </div>
+
+            <!-- Tips Edukasi -->
+            <div class="bg-white p-8 rounded-[32px] shadow-lg border-l-8 border-blue-500">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 font-modern-lucu">Ciri-ciri Link Hoax:</h3>
+                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-xl">
+                        <i class="fas fa-globe text-blue-500"></i>
+                        <span>Domain aneh (.xyz, .link, .free)</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-xl">
+                        <i class="fas fa-spell-check text-blue-500"></i>
+                        <span>Penulisan berantakan / Typo</span>
+                    </div>
+                </div>
+                <button onclick="showSection('quiz')" class="w-full mt-8 bg-amber-800 text-white py-4 rounded-2xl font-bold hover:bg-amber-900 transition">Lanjut ke Quiz Mini!</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. QUIZ MINI -->
+    <section id="quiz" class="hidden flex-grow flex items-center justify-center p-6 fade-in">
+        <div class="bg-white max-w-md w-full p-8 rounded-[40px] shadow-2xl text-center">
+            <h2 class="text-2xl font-bold mb-6 font-modern-lucu italic text-amber-900">Quiz: Mana link yang aman?</h2>
+            <div class="grid gap-4">
+                <button onclick="answerQuiz(false)" class="p-4 border-2 border-gray-200 rounded-2xl hover:border-red-400 transition text-sm font-medium">A. bantuan-pemerintah-gratis.xyz</button>
+                <button onclick="answerQuiz(true)" class="p-4 border-2 border-gray-200 rounded-2xl hover:border-green-400 transition text-sm font-medium">B. kemensos.go.id</button>
+            </div>
+            <p id="quiz-feedback" class="mt-4 font-bold text-sm h-6"></p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="p-6 text-center text-gray-800 font-medium">
+        <p>Dibuat oleh: <span class="text-blue-700">Kelompok Edukasi SMA</span></p>
+        <p class="text-xs opacity-75">Tugas Anti-Hoax Digital 2026</p>
+    </footer>
+
+    <!-- LOGIKA JAVASCRIPT -->
+    <script>
+        function showSection(id) {
+            // Sembunyikan semua section
+            document.querySelectorAll('main, section').forEach(s => s.classList.add('hidden'));
+            // Tampilkan section yang dipilih
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function handleChoice(type) {
+            const card = document.getElementById('status-card');
+            showSection('hasil');
+
+            if(type === 'bahaya') {
+                card.className = "p-8 rounded-[32px] text-center shadow-xl bg-red-600 text-white";
+                card.innerHTML = `<i class="fas fa-skull text-6xl mb-4"></i><h2 class="text-3xl font-bold mb-2">HAMPIR KENA!</h2><p>Link .xyz itu mencurigakan. Jika diklik, HP kamu bisa kena virus atau data login dicuri!</p>`;
+            } else if(type === 'aman') {
+                card.className = "p-8 rounded-[32px] text-center shadow-xl bg-green-600 text-white";
+                card.innerHTML = `<i class="fas fa-check-double text-6xl mb-4"></i><h2 class="text-3xl font-bold mb-2">SMART USER!</h2><p>Keren! Selalu cek informasi ke situs resmi <b>go.id</b> untuk memastikan kebenarannya.</p>`;
+            } else {
+                card.className = "p-8 rounded-[32px] text-center shadow-xl bg-amber-600 text-white";
+                card.innerHTML = `<i class="fas fa-share-nodes text-6xl mb-4"></i><h2 class="text-3xl font-bold mb-2">STOP!</h2><p>Menyebarkan berita tanpa cek fakta bisa bikin teman-temanmu rugi. <b>Saring sebelum Sharing!</b></p>`;
+            }
+        }
+
+        function answerQuiz(isCorrect) {
+            const feedback = document.getElementById('quiz-feedback');
+            if(isCorrect) {
+                feedback.innerHTML = "✅ Benar! Link pemerintah resmi pakai .go.id";
+                feedback.className = "mt-4 font-bold text-sm text-green-600";
+            } else {
+                feedback.innerHTML = "❌ Salah! .xyz adalah domain umum, bukan pemerintah.";
+                feedback.className = "mt-4 font-bold text-sm text-red-600";
+            }
+        }
+    </script>
+</body>
+</html>
